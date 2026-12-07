@@ -1,9 +1,10 @@
-package mx.edu.utez.georeportes.model
+package mx.edu.utez.georeportes.models
 
-data class Reporte(
+data class Punto(
     val id: String = "",
-    val titulo: String = "",
+    val nombre: String = "",
     val descripcion: String = "",
+    val categoria: String = "",
     val latitud: Double = 0.0,
     val longitud: Double = 0.0
 )
