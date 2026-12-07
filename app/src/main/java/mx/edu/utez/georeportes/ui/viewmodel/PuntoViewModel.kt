@@ -1,22 +1,30 @@
 package mx.edu.utez.georeportes.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
-import mx.edu.utez.georeportes.models.Punto
-import mx.edu.utez.georeportes.network.FirestoreService
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import mx.edu.utez.georeportes.models.Punto
+import mx.edu.utez.georeportes.network.SupabaseService
 
 class PuntoViewModel : ViewModel() {
-    private val firestoreService = FirestoreService()
 
     private val _puntos = MutableStateFlow<List<Punto>>(emptyList())
     val puntos: StateFlow<List<Punto>> = _puntos.asStateFlow()
 
     init {
-        // Al iniciar el ViewModel, nos conectamos a escuchar Firebase en vivo
-        firestoreService.escucharPuntosEnTiempoReal { listaNueva ->
-            _puntos.value = listaNueva
+        cargarPuntos()
+    }
+
+    fun cargarPuntos() {
+        viewModelScope.launch {
+            try {
+                _puntos.value = SupabaseService.traerPuntos()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
@@ -28,17 +36,21 @@ class PuntoViewModel : ViewModel() {
         longitud: Double,
         onTerminado: () -> Unit
     ) {
-        val nuevoPunto = Punto(
-            nombre = nombre,
-            descripcion = descripcion,
-            categoria = categoria,
-            latitud = latitud,
-            longitud = longitud
-        )
-        firestoreService.guardarPunto(
-            punto = nuevoPunto,
-            onExito = { onTerminado() },
-            onError = { /* Puedes loguear el error si gustas */ }
-        )
+        viewModelScope.launch {
+            try {
+                val nuevoPunto = Punto(
+                    nombre = nombre,
+                    descripcion = descripcion,
+                    categoria = categoria,
+                    latitud = latitud,
+                    longitud = longitud
+                )
+                SupabaseService.guardarPunto(nuevoPunto)
+                cargarPuntos() // Refresca la lista con el nuevo registro SQL
+                onTerminado()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
     }
 }

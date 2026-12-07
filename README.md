@@ -6,11 +6,18 @@ Aplicación móvil nativa para Android desarrollada en **Kotlin** y **Jetpack Co
 - **Lenguaje:** Kotlin
 - **Interfaz de usuario:** Jetpack Compose (Material 3)
 - **Arquitectura:** MVVM (`ViewModel` + `StateFlow`)
+- **Consumo de API REST:** Retrofit + Gson
 - **Sensor:** GPS (`FusedLocationProviderClient`)
-- **Base de datos en tiempo real:** Firebase Cloud Firestore
+- **Base de datos relacional:** PostgreSQL (Supabase)
+
+## Configuración local (Credenciales)
+Para ejecutar el proyecto localmente, agrega tus credenciales de Supabase al final del archivo `local.properties` en la raíz del proyecto:
+
+    SUPABASE_URL=https://tu-proyecto.supabase.co/
+    SUPABASE_KEY=tu-llave-anon-public
 
 ## Integrantes
-- **Luis Camacho** - *Arquitectura, Firebase Firestore y ViewModel*
+- **Luis Camacho** - *Arquitectura, Base de Datos (PostgreSQL/Supabase), Retrofit y ViewModel*
 - **Leonardo Rodríguez** - *Interfaces en Compose, Componentes y Geolocalización (GPS)*
 
 ## Descarga

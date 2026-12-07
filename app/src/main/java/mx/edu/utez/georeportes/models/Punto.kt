@@ -1,7 +1,7 @@
 package mx.edu.utez.georeportes.models
 
 data class Punto(
-    val id: String = "",
+    val id: Long? = null,
     val nombre: String = "",
     val descripcion: String = "",
     val categoria: String = "",

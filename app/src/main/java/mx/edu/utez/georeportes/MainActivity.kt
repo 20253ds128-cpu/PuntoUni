@@ -18,7 +18,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            // Puedes dejar MaterialTheme o GeoReportesTheme (el que te haya creado Android Studio)
             MaterialTheme {
                 val navController = rememberNavController()
                 val viewModel: PuntoViewModel = viewModel()
