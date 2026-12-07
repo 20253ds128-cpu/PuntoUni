@@ -1,4 +1,4 @@
-package mx.edu.utez.georeportes.data
+package mx.edu.utez.georeportes.network
 
 import android.content.Context
 

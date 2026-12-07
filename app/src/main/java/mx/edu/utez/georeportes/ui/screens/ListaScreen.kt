@@ -9,11 +9,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import mx.edu.utez.georeportes.model.Reporte
+import mx.edu.utez.georeportes.models.Punto
 
 @Composable
 fun ListaScreen(
-    reportes: List<Reporte>,
+    puntos: List<Punto>,
     onIrACrear: () -> Unit
 ) {
     Scaffold(
@@ -24,10 +24,10 @@ fun ListaScreen(
         }
     ) { padding ->
         Column(modifier = Modifier.padding(padding).padding(16.dp)) {
-            Text("Lista de Reportes (${reportes.size})", style = MaterialTheme.typography.headlineSmall)
-            // TODO (Rama de Integrante 2): Reemplazar esto por un LazyColumn con tarjetas bonitas
-            reportes.forEach { reporte ->
-                Text("- ${reporte.titulo}: ${reporte.descripcion}")
+            Text("Puntos en el Campus (${puntos.size})", style = MaterialTheme.typography.headlineSmall)
+            // TODO (Rama de tu compañero): Reemplazar esto por un LazyColumn con PuntoCard
+            puntos.forEach { punto ->
+                Text("- ${punto.nombre} (${punto.categoria}): ${punto.descripcion}")
             }
         }
     }
