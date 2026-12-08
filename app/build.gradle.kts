@@ -76,4 +76,7 @@ dependencies {
     // Retrofit + Gson
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    // Iconos
+    implementation("androidx.compose.material:material-icons-extended:1.7.6")
 }
