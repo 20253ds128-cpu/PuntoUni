@@ -1,7 +1,9 @@
 package mx.edu.utez.georeportes.ui.screens
 
 import android.Manifest
+import android.location.Location
 import android.location.LocationListener
+import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -50,12 +52,26 @@ fun CrearScreen(
     // Categorias que puede elegir el usuario
     val categorias = listOf("Wi-Fi", "Enchufes", "Mesas de estudio", "Comida economica")
 
-    // Cada vez que el GPS detecta una ubicacion se actualizan los estados
+    // Cada vez que el GPS detecta una ubicacion se actualizan los estados.
+    // Se escriben las 4 funciones porque en Android 10 o anterior son obligatorias:
+    // con la forma corta LocationListener { ... } la app se cierra al prender/apagar el GPS
     val locationListener = remember {
-        LocationListener {
-            latitud = it.latitude
-            longitud = it.longitude
-            ubicacionObtenida = true
+        object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                latitud = location.latitude
+                longitud = location.longitude
+                ubicacionObtenida = true
+            }
+
+            // Se llama cuando el usuario prende el GPS
+            override fun onProviderEnabled(provider: String) {}
+
+            // Se llama cuando el usuario apaga el GPS
+            override fun onProviderDisabled(provider: String) {}
+
+            // Solo existe en Android 10 o anterior
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
         }
     }
 
