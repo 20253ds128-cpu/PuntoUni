@@ -34,6 +34,7 @@ class PuntoViewModel : ViewModel() {
         categoria: String,
         latitud: Double,
         longitud: Double,
+        dispositivoId: String,
         onTerminado: () -> Unit
     ) {
         viewModelScope.launch {
@@ -43,11 +44,23 @@ class PuntoViewModel : ViewModel() {
                     descripcion = descripcion,
                     categoria = categoria,
                     latitud = latitud,
-                    longitud = longitud
+                    longitud = longitud,
+                    dispositivoId = dispositivoId
                 )
                 SupabaseService.guardarPunto(nuevoPunto)
                 cargarPuntos() // Refresca la lista con el nuevo registro SQL
                 onTerminado()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    fun eliminarPunto(id: Long) {
+        viewModelScope.launch {
+            try {
+                SupabaseService.eliminarPunto(id)
+                cargarPuntos() // Refresca la lista tras borrar en SQL
             } catch (e: Exception) {
                 e.printStackTrace()
             }

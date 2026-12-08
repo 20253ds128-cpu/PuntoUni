@@ -5,6 +5,7 @@ import mx.edu.utez.georeportes.models.Punto
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
@@ -25,6 +26,13 @@ interface SupabaseApi {
         @Header("apikey") apiKey: String,
         @Header("Authorization") auth: String,
         @Body punto: Punto
+    )
+
+    @DELETE("rest/v1/puntos")
+    suspend fun borrarPunto(
+        @Header("apikey") apiKey: String,
+        @Header("Authorization") auth: String,
+        @Query("id") idFiltro: String,
     )
 }
 
@@ -53,6 +61,14 @@ object SupabaseService {
             apiKey = API_KEY,
             auth = "Bearer $API_KEY",
             punto = punto
+        )
+    }
+
+    suspend fun eliminarPunto(id: Long) {
+        api.borrarPunto(
+            apiKey = API_KEY,
+            auth = "Bearer $API_KEY",
+            idFiltro = "eq.$id"
         )
     }
 }

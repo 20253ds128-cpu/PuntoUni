@@ -10,9 +10,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import mx.edu.utez.georeportes.models.Punto
+import mx.edu.utez.georeportes.ui.components.ConfirmarEliminarDialog
 import mx.edu.utez.georeportes.ui.components.PuntoCard
 
 // Pantalla principal: lista de puntos que vienen de la base de datos
@@ -20,8 +25,13 @@ import mx.edu.utez.georeportes.ui.components.PuntoCard
 @Composable
 fun ListaScreen(
     puntos: List<Punto>,
-    onIrACrear: () -> Unit
+    onIrACrear: () -> Unit,
+    miDispositivoId: String,
+    onEliminarPunto: (Long) -> Unit
 ) {
+
+    var puntoAEliminar by remember { mutableStateOf<Punto?>(null) }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -47,10 +57,28 @@ fun ListaScreen(
 
             // Lista de tarjetas, una por cada punto
             LazyColumn {
-                items(puntos) {
-                    PuntoCard(it)
+                items(puntos) { punto ->
+                    PuntoCard(
+                        punto = punto,
+                        esMio = punto.dispositivoId == miDispositivoId,
+                        onEliminarClick = { puntoAEliminar = punto }
+                    )
                 }
             }
+        }
+
+        // Diálogo de confirmación cuando se toca el ícono de eliminar
+        puntoAEliminar?.let { punto ->
+            ConfirmarEliminarDialog(
+                nombrePunto = punto.nombre,
+                onConfirmar = {
+                    punto.id?.let { id -> onEliminarPunto(id) }
+                    puntoAEliminar = null
+                },
+                onCancelar = {
+                    puntoAEliminar = null
+                }
+            )
         }
     }
 }
